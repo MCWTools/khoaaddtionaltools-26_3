@@ -1,0 +1,68 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+loom {
+	// ./gradlew runClient -Paddontest : joins the dev world "New World", runs AddonSelfTest (cards, categories, commands), writes run/config/khoaadditionaltools-test.log, closes the game
+	if (project.hasProperty('addontest')) {
+		runs {
+			client {
+				vmArg "-Dkhoaadditionaltools.test=true"
+				programArgs "--quickPlaySingleplayer", "New World"
+			}
+		}
+	}
+
+	mods {
+		"khoaadditionaltools" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// KhoaTools (the host) and its library: copies in libs/, update them when KhoaTools changes its API.
+	implementation files("libs/KhoaAPILibs-1.4.0.jar")
+	implementation files("libs/khoatools-1.10.0.jar")
+}
+
+// ./gradlew calcTest : the pure-Java engine self test (no Minecraft needed at run time)
+tasks.register('calcTest', JavaExec) {
+	dependsOn classes
+	classpath = sourceSets.main.output
+	mainClass = 'khoa.additional.calc.CalcSelfTest'
+	jvmArgs '-Xmx512M'
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}

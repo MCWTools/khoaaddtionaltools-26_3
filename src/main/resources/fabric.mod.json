@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "khoaadditionaltools",
+	"version": "${version}",
+	"name": "KhoaAdditionalTools",
+	"description": "Addon for KhoaTools: extra tools that appear as cards in the /khoatools GUI. First tool: Calculator (exact big numbers, equations, systems, sigma).",
+	"authors": [
+		"Khoa"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/khoaadditionaltools/icon.png",
+	"environment": "client",
+	"mixins": [
+		{ "config": "khoaadditionaltools.mixins.json", "environment": "client" }
+	],
+	"entrypoints": {
+		"client": [
+			"khoa.additional.AdditionalToolsClient"
+		],
+		"khoatools-addon": [
+			"khoa.additional.AdditionalAddon"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"khoatools": ">=1.10.0"
+	}
+}

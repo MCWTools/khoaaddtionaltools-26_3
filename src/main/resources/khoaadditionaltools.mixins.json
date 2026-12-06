@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "khoa.additional.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CreativeModeInventoryScreenMixin",
+		"CreativeModeTabMixin",
+		"InventoryTweakScreenMixin",
+		"CreativeModeTabAccessor",
+		"CreativeModeInventoryScreenAccessor",
+		"HoveredSlotAccessor",
+		"FakePlayerAvatarRendererMixin",
+		"FakePlayerMinecraftMixin",
+		"FakePlayerPacketMixin",
+		"BiomeManagerAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
