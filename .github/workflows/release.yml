@@ -37,7 +37,7 @@ jobs:
           echo "full=${full}" >> "$GITHUB_OUTPUT"
           echo "tag=v${base}-build.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           first=$(printf '%s' "$HEAD_MSG" | head -n 1)
-          echo "title=KhoaTools ${full}: ${first}" >> "$GITHUB_OUTPUT"
+          echo "title=KhoaAdditionalTools ${full}: ${first}" >> "$GITHUB_OUTPUT"
       - name: build
         run: ./gradlew build -P${{ steps.ver.outputs.key }}=${{ steps.ver.outputs.full }}
       - name: create release
