@@ -28,7 +28,7 @@ dependencies {
 
 	// KhoaTools (the host) and its library: copies in libs/, update them when KhoaTools changes its API.
 	implementation files("libs/KhoaAPILibs-1.4.0.jar")
-	implementation files("libs/khoatools-1.10.0.jar")
+	implementation files("libs/khoatools-1.16.1.jar")
 }
 
 // ./gradlew calcTest : the pure-Java engine self test (no Minecraft needed at run time)

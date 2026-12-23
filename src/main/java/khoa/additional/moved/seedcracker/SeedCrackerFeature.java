@@ -24,6 +24,7 @@ import khoa.api.util.ServerKey;
 import khoa.tools.client.config.KhoaConfig;
 import khoa.tools.client.feature.KhoaFeature;
 import khoa.additional.mixin.BiomeManagerAccessor;
+import khoa.additional.moved.seedcracker.scx.StructureDetector;
 import khoa.tools.setting.Setting;
 
 /**
@@ -111,6 +112,21 @@ public final class SeedCrackerFeature implements KhoaFeature {
 				}),
 			Setting.action("status", "Status", "What the cracker is doing.", () -> line("status"), () -> {
 			}),
+			Setting.bool("autoDetect", "Detect structures automatically", "Looks at the blocks of every chunk the server sent and saves the start of each desert temple, jungle temple, igloo, swamp hut, "
+				+ "pillager outpost, ocean monument, shipwreck, end city and trial chambers it recognises (anywhere inside your render distance). Servers never send structure data, so this is the only way. "
+				+ "A structure is recognised only when all its chunks are loaded; trial chambers only by their entrance room, and the end city rule is the one of 1.19 and newer.",
+				() -> KhoaConfig.getBool(ID, "autoDetect", true), v -> {
+					KhoaConfig.put(ID, "autoDetect", v);
+					StructureDetector.setEnabled(v);
+					if (v) {
+						StructureDetector.rescanLoaded(Minecraft.getInstance());
+					}
+				}),
+			Setting.action("rescan", "Look at loaded chunks again", "Checks every chunk you have loaded for structures again.", "Rescan",
+				() -> StructureDetector.rescanLoaded(Minecraft.getInstance())),
+			Setting.action("detector", "Detector", "Chunks checked so far and chunks still waiting.", () -> StructureDetector.enabled()
+				? StructureDetector.checked() + " checked, " + StructureDetector.queued() + " waiting" : "off", () -> {
+				}),
 			Setting.action("data", "Data", "Structures saved for this server and how many bits of the 48-bit structure seed they give.", () -> line("data"), () -> {
 			}),
 			Setting.action("progress", "Progress", "How much of the search is done.", () -> line("progress"), () -> {
@@ -302,6 +318,8 @@ public final class SeedCrackerFeature implements KhoaFeature {
 		ENGINE.setOnChange(() -> dirty = true);
 		ENGINE.setThreads(KhoaConfig.getInt(ID, "threads", Math.max(1, maxThreads() / 2)));
 		ENGINE.setStopAtFirst(KhoaConfig.getBool(ID, "stopAtFirst", true));
+		StructureDetector.setEnabled(KhoaConfig.getBool(ID, "autoDetect", true));
+		StructureDetector.init();
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> onJoin(mc));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> onLeave(mc));
 		ClientTickEvents.END_CLIENT_TICK.register(SeedCrackerFeature::tick);

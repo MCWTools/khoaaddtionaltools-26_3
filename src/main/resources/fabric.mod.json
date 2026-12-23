@@ -26,6 +26,6 @@
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*",
-		"khoatools": ">=1.10.0"
+		"khoatools": ">=1.16.1"
 	}
 }

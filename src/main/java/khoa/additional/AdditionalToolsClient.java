@@ -26,6 +26,8 @@ public final class AdditionalToolsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		khoa.additional.moved.seedcracker.SeedCrackerSelfTest.init();
+		khoa.additional.moved.movementrecorder.MovementSelfTest.init();
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> khoa.additional.moved.playlist.PlaylistManager.tick());
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (openCalculator) {
 				openCalculator = false;

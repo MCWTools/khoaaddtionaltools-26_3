@@ -150,6 +150,19 @@ public final class AddonSelfTest {
 		if (ticks == 170) {
 			check("the Calculator screen is open", mc.gui.screen() instanceof CalculatorScreen);
 		}
+		if (ticks == 175) {
+			boolean mixinOk;
+			try {
+				// loading the class runs the transformer, so a broken LocatorBarMixin (bad lambda name / descriptor) fails here
+				Class.forName("net.minecraft.client.gui.contextualbar.LocatorBar", true, AddonSelfTest.class.getClassLoader());
+				mixinOk = true;
+			} catch (Throwable t) {
+				write("INFO LocatorBar load failed: " + t);
+				mixinOk = false;
+			}
+			check("LocatorBar loads with the Better Locator Bar mixin applied", mixinOk);
+			check("Better Locator Bar card is registered", KhoaFeatures.all().stream().anyMatch(x -> x.id().equals("betterlocator")));
+		}
 		if (ticks == 180) {
 			mc.gui.setScreen(null);
 			write("RESULT passes=" + passes + " failures=" + failures);
